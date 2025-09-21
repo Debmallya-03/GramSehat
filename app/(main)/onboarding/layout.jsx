@@ -27,11 +27,11 @@ export default async function OnboardingLayout({ children }) {
   }
 
   return (
-    <div className="container mx-auto px-4 py-30">
+    <div className="container mx-auto px-4 py-20">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold text-white mb-2">
-            Welcome to MediZen
+          <h1 className="text-3xl font-bold text-teal-500 mb-2">
+            Welcome to GramSehat
           </h1>
           <p className="text-muted-foreground text-lg">
             Tell us how you want to use the platform

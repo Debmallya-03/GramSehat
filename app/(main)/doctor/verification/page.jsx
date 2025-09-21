@@ -27,7 +27,7 @@ const VerificationPage = async () => {
     return (
         <div className="container mx-auto px-4">
             <div className="max-w-2xl mx-auto">
-                <Card className="border-red-900/20">
+                <Card className="border-teal-900/20">
           <CardHeader className="text-center">
             <div
               className={`mx-auto p-4 ${

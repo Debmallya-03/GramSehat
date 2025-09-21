@@ -9,7 +9,7 @@ export const metadata = {
 export default async function DoctorDashboardLayout({ children }) {
   return (
     <div className="container mx-auto px-4 py-8">
-      <PageHeader icon={<Stethoscope color="red"/>} title="Doctor Dashboard" />
+      <PageHeader icon={<Stethoscope color="teal"/>} title={<span className="text-gray-700">Doctor Dashboard</span>} />
 
       {children}
     </div>

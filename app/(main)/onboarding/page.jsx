@@ -99,18 +99,18 @@ const OnboardingPage = () => {
   if (step === "choose-role"){
     return (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <Card className="border-red-900/20 hover:border-red-700/40 cursor-pointer transition-all " 
+      <Card className="border-teal-700/60 hover:border-teal-900/70 cursor-pointer transition-all " 
             onClick={() => !loading && handlePatientSelection()}>                 
         <CardContent className="pt-6 pb-6 flex flex-col items-center text-center">
-          <div className="p-4 bg-red-900/20 rounded-full mb-4">
-              <User className="h-8 w-8 text-red-400" />
+          <div className="p-4 bg-teal-900/20 rounded-full mb-4">
+              <User className="h-8 w-8 text-teal-400" />
           </div>
-          <CardTitle className="text-xl font-semibold text-white mb-2">Join as a Patient</CardTitle>
+          <CardTitle className="text-xl font-semibold text-teal-500 mb-2">Join as a Patient</CardTitle>
           <CardDescription className="mb-4">
             Book appointments, consult with doctors, and manage your
             healthcare journey
           </CardDescription>
-          <Button className="w-full mt-2 bg-red-600 hover:bg-red-700" disabled={loading}>
+          <Button className="w-full mt-2 bg-teal-600 hover:bg-teal-700" disabled={loading}>
              {loading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -124,15 +124,15 @@ const OnboardingPage = () => {
       </Card>
 
       <Card
-           className="border-red-900/20 hover:border-red-700/40 cursor-pointer transition-all"
+           className="border-teal-700/60 hover:border-teal-900/70 cursor-pointer transition-all"
            onClick={() => !loading && setStep("doctor-form")}
           
         >
           <CardContent className="pt-6 pb-6 flex flex-col items-center text-center">
-            <div className="p-4 bg-red-900/20 rounded-full mb-4">
-              <Stethoscope className="h-8 w-8 text-red-400" />
+            <div className="p-4 bg-teal-900/20 rounded-full mb-4">
+              <Stethoscope className="h-8 w-8 text-teal-400" />
             </div>
-            <CardTitle className="text-xl font-semibold text-white mb-2">
+            <CardTitle className="text-xl font-semibold text-teal-500 mb-2">
               Join as a Doctor
             </CardTitle>
             <CardDescription className="mb-4">
@@ -140,7 +140,7 @@ const OnboardingPage = () => {
               provide consultations
             </CardDescription>
             <Button
-              className="w-full mt-2 bg-red-600 hover:bg-red-700"
+              className="w-full mt-2 bg-teal-600 hover:bg-teal-700"
               disabled={loading}
             >
               Continue as Doctor
@@ -149,26 +149,25 @@ const OnboardingPage = () => {
         </Card>
 
         <Card
-           className="border-red-900/20 hover:border-red-700/40 cursor-pointer transition-all"
+           className="border-teal-700/60 hover:border-teal-900/70 cursor-pointer transition-all"
            onClick={() => !loading && setStep("doctor-form")}
           
         >
           <CardContent className="pt-6 pb-6 flex flex-col items-center text-center">
-            <div className="p-4 bg-red-900/20 rounded-full mb-4">
-              <PlusCircle className="h-8 w-8 text-red-400" />
+            <div className="p-4 bg-teal-900/20 rounded-full mb-4">
+              <PlusCircle className="h-8 w-8 text-teal-400" />
             </div>
-            <CardTitle className="text-xl font-semibold text-white mb-2">
+            <CardTitle className="text-xl font-semibold text-teal-500 mb-2">
               Join as a Pharmacist
             </CardTitle>
             <CardDescription className="mb-4">
-              Create your professional profile, set your availability, and
-              provide consultations
+              Create your profile, manage medicine inventory, assist patients with prescriptions
             </CardDescription>
             <Button
-              className="w-full mt-2 bg-red-600 hover:bg-red-700"
+              className="w-full mt-2 bg-teal-600 hover:bg-teal-700"
               disabled={loading}
             >
-              Continue as Doctor
+              Continue as Pharmacist
             </Button>
           </CardContent>
         </Card>
@@ -179,10 +178,10 @@ const OnboardingPage = () => {
    // Doctor registration form
   if (step === "doctor-form") {
     return (
-      <Card className="border-red-900/20">
+      <Card className="border-teal-900/20">
         <CardContent className="pt-6">
           <div className="mb-6">
-            <CardTitle className="text-2xl font-bold text-white mb-2">
+            <CardTitle className="text-2xl font-bold text-teal-500 mb-2">
               Complete Your Doctor Profile
             </CardTitle>
             <CardDescription>
@@ -273,14 +272,14 @@ const OnboardingPage = () => {
                 type="button"
                 variant="outline"
                 onClick={() => setStep("choose-role")}
-                className="border-red-900/30"
+                className="border-teal-900/30"
                 disabled={loading}
               >
                 Back
               </Button>
               <Button
                 type="submit"
-                className="bg-red-600 hover:bg-red-700"
+                className="bg-teal-600 hover:bg-teal-700"
                 disabled={loading}
               >
                 {loading ? (

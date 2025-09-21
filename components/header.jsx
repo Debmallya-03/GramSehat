@@ -8,14 +8,23 @@ import { checkUser } from "@/lib/checkUser";
 
 const Header = async () => {
   const user = await checkUser();
+  if (user?.role === "PATIENT") {}
+
     return (
     <header className="fixed top-0 w-full border-b bg-background/80 backdrop-blur-md z-10 supports-[backdrop-filter]:bg-background/60">
         <nav className="container mx-auto px-4 h-16 flex items-center justify-between">
-            <Link href="/" className="flex items-center space-x-3 group">
-                <StethoscopeIcon className="w-8 h-8 text-blue-500" />
-                <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600 bg-clip-text text-transparent animate-gradient-x">
-                    GramSehat
+            <Link href="/" className="flex items-center space-x-1 group">
+                <Image
+                  src="/logo6.png" // place your uploaded image inside /public/logo.png
+                  alt="GramSehat Logo"
+                  width={50}
+                  height={50}
+                  className="rounded-md"
+                />
+                <span className="text-2xl font-bold bg-gradient-to-r from-teal-500 via-teal-600 to-teal-700 bg-clip-text text-transparent animate-gradient-x">
+                  GramSehat
                 </span>
+
           
             </Link>
             <div className="flex items-center space-x-2">
@@ -86,7 +95,7 @@ const Header = async () => {
 
                 <SignedOut>
               <SignInButton>
-                <Button className="bg-blue-500 hover:bg-blue-600 text-white">Sign In</Button>
+                <Button className="bg-teal-500 hover:bg-teal-600 text-white">Sign In</Button>
                 </SignInButton >
               
             </SignedOut>

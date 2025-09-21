@@ -49,7 +49,7 @@ export function SlotPicker({ days, onSelectSlot }) {
                 <div>({format(new Date(day.date), "EEE")})</div>
               </div>
               {day.slots.length > 0 && (
-                <div className="ml-2 bg-red-900/30 text-red-400 text-xs px-2 py-1 rounded">
+                <div className="ml-2 bg-teal-900/30 text-teal-400 text-xs px-2 py-1 rounded">
                   {day.slots.length}
                 </div>
               )}
@@ -65,17 +65,17 @@ export function SlotPicker({ days, onSelectSlot }) {
               </div>
             ) : (
               <div className="space-y-3">
-                <h3 className="text-lg font-medium text-white mb-2">
+                <h3 className="text-lg font-medium text-gray-500 mb-2">
                   {day.displayDate}
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                   {day.slots.map((slot) => (
                     <Card
                       key={slot.startTime}
-                      className={`border-red-900/20 cursor-pointer transition-all ${
+                      className={`border-teal-900/20 cursor-pointer transition-all ${
                         selectedSlot?.startTime === slot.startTime
-                          ? "bg-red-900/30 border-red-600"
-                          : "hover:border-red-700/40"
+                          ? "bg-teal-900/30 border-teal-600"
+                          : "hover:border-teal-700/40"
                       }`}
                       onClick={() => handleSlotSelect(slot)}
                     >
@@ -110,7 +110,7 @@ export function SlotPicker({ days, onSelectSlot }) {
         <Button
           onClick={confirmSelection}
           disabled={!selectedSlot}
-          className="bg-red-600 hover:bg-red-700"
+          className="bg-teal-600 hover:bg-teal-700"
         >
           Continue
           <ChevronRight className="ml-2 h-4 w-4" />

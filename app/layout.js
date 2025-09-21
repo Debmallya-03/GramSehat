@@ -31,7 +31,7 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <footer className="bg-gary py-12">
-              <div className="container mx-auto px-4 text-center text-blue-500">
+              <div className="container mx-auto px-4 text-center text-teal-500">
                 <p>Made with 💗 by GlitchX</p>
               </div>
          </footer>   
