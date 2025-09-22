@@ -69,7 +69,7 @@ const Header = async () => {
                   className="hidden md:inline-flex items-center gap-2"
                 >
                   <Calendar className="h-4 w-4" />
-                  My Appointments
+                  Health Desk
                 </Button>
                 <Button variant="ghost" className="md:hidden w-10 h-10 p-0">
                   <Calendar className="h-4 w-4" />

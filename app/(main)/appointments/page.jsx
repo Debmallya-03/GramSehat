@@ -1,10 +1,14 @@
 import { getPatientAppointments } from "@/actions/patient";
 import { AppointmentCard } from "@/components/appointment-card";
 import { PageHeader } from "@/components/page-header";
-import { Calendar } from "lucide-react";
+import { Calendar, Star } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/actions/onboarding";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+
+
 
 export default async function PatientAppointmentsPage() {
   const user = await getCurrentUser();
@@ -17,12 +21,30 @@ export default async function PatientAppointmentsPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <PageHeader
-        icon={<Calendar color="teal" />}
-        title="My Appointments"
-        backLink="/doctors"
-        backLabel="Find Doctors"
-      />
+  <div className="flex justify-between items-center">
+    {/* Left side: PageHeader with Find Doctors */}
+    <PageHeader
+      icon={<Calendar color="teal" />}
+      title="My Appointments"
+      backLink="/doctors"
+      backLabel="Find Doctors"
+    />
+
+    {/* Right side: AI Symptoms Checker */}
+    <Link href="/symptom-checker">
+      <Button
+        variant="outline"
+        className="hidden md:inline-flex items-center gap-2"
+      >
+        <Star className="h-4 w-4" />
+        AI-SYMPTOMS CHECKER
+      </Button>
+      <Button variant="ghost" className="md:hidden w-10 h-10 p-0">
+        <Calendar className="h-4 w-4" />
+      </Button>
+    </Link>
+  </div>
+
 
       <Card className="border-red-900/20">
         <CardHeader>

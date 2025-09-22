@@ -14,7 +14,6 @@ export default async function AdminPage() {
     await Promise.all([
       getPendingDoctors(),
       getVerifiedDoctors(),
-    //   getPendingPayouts(),
     ]);
 
   return (
