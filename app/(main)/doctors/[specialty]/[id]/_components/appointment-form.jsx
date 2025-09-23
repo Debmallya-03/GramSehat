@@ -44,22 +44,16 @@ const AppointmentForm = ({ doctorId, slot, onBack, onComplete }) => {
 
     return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="bg-muted/20 p-4 rounded-lg border border-red-900/20 space-y-3">
+      <div className="bg-muted/20 p-4 rounded-lg border border-teal-900/60 space-y-3">
         <div className="flex items-center">
           <Calendar className="h-5 w-5 text-yellow-400 mr-2" />
-          <span className="text-white font-medium">
+          <span className="text-gray-500 font-medium">
             {format(new Date(slot.startTime), "EEEE, MMMM d, yyyy")}
           </span>
         </div>
         <div className="flex items-center">
           <Clock className="h-5 w-5 text-yellow-400 mr-2" />
-          <span className="text-white">{slot.formatted}</span>
-        </div>
-        <div className="flex items-center">
-          <CreditCard className="h-5 w-5 text-red-400 mr-2" />
-          <span className="text-muted-foreground">
-            Cost: <span className="text-white font-medium">2 credits</span>
-          </span>
+          <span className="text-gray-500">{slot.formatted}</span>
         </div>
       </div>
 

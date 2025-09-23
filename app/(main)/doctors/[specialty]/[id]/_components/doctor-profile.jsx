@@ -107,9 +107,9 @@ const DoctorProfile = ({ doctor, availableDays}) => {
       </div>
 
       <div className="md:col-span-2 space-y-6">
-        <Card className="border-red-900/20">
+        <Card className="border-teal-900/60">
           <CardHeader>
-            <CardTitle className="text-xl font-bold text-white">
+            <CardTitle className="text-xl font-bold text-gray-500">
               About Dr. {doctor.name}
             </CardTitle>
             <CardDescription>
@@ -120,7 +120,7 @@ const DoctorProfile = ({ doctor, availableDays}) => {
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <FileText className="h-5 w-5 text-blue-400" />
-                <h3 className="text-white font-medium">Description</h3>
+                <h3 className="text-gray-500 font-medium">Description</h3>
               </div>
               <p className="text-muted-foreground whitespace-pre-line">
                 {doctor.description}
@@ -132,7 +132,7 @@ const DoctorProfile = ({ doctor, availableDays}) => {
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <Clock className="h-5 w-5 text-yellow-400" />
-                <h3 className="text-white font-medium">Availability</h3>
+                <h3 className="text-gray-500 font-medium">Availability</h3>
               </div>
               
                 {totalSlots > 0 ? (

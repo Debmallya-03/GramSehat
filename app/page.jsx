@@ -9,6 +9,7 @@ import { creditBenefits, features, testimonials } from "@/lib/data";
 
 export default function Home() {
   return (
+
     <div className="bg-background">
       {/* Hero Section */}
       <section className="relative overflow-hidden py-32">

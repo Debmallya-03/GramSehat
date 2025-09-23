@@ -5,6 +5,7 @@ import Link from "next/link";
 import React from "react";
 import { Button } from "./ui/button";
 import { checkUser } from "@/lib/checkUser";
+import LanguageSelector from "./language-selector";
 
 const Header = async () => {
   const user = await checkUser();
@@ -28,6 +29,7 @@ const Header = async () => {
           
             </Link>
             <div className="flex items-center space-x-2">
+              <LanguageSelector />
               <SignedIn>
              {/* Admin Links */}
             {user?.role === "ADMIN" && (

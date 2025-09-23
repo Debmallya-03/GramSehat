@@ -236,7 +236,7 @@ export function AppointmentCard({
                 {otherPartyIcon}
               </div>
               <div>
-                <h3 className="font-medium text-white">
+                <h3 className="font-medium text-gray-500">
                   {userRole === "DOCTOR"
                     ? otherParty.name
                     : `Dr. ${otherParty.name}`}
@@ -313,7 +313,7 @@ export function AppointmentCard({
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-gray-500">
+            <DialogTitle className="text-xl font-bold text-black">
               Appointment Details
             </DialogTitle>
             <DialogDescription>
@@ -326,7 +326,7 @@ export function AppointmentCard({
           <div className="space-y-4 py-4">
             {/* Other Party Information */}
             <div className="space-y-2">
-              <h4 className="text-sm font-medium text-muted-foreground">
+              <h4 className="text-sm font-medium text-black">
                 {otherPartyLabel}
               </h4>
               <div className="flex items-center">
@@ -334,7 +334,7 @@ export function AppointmentCard({
                   {otherPartyIcon}
                 </div>
                 <div>
-                  <p className="text-white font-medium">
+                  <p className="text-gray-500 font-medium">
                     {userRole === "DOCTOR"
                       ? otherParty.name
                       : `Dr. ${otherParty.name}`}
@@ -355,19 +355,19 @@ export function AppointmentCard({
 
             {/* Appointment Time */}
             <div className="space-y-2">
-              <h4 className="text-sm font-medium text-muted-foreground">
+              <h4 className="text-sm font-medium text-black">
                 Scheduled Time
               </h4>
               <div className="flex flex-col gap-1">
                 <div className="flex items-center">
                   <Calendar className="h-5 w-5 text-yellow-400 mr-2" />
-                  <p className="text-white">
+                  <p className="text-gray-500">
                     {formatDateTime(appointment.startTime)}
                   </p>
                 </div>
                 <div className="flex items-center">
                   <Clock className="h-5 w-5 text-yellow-400 mr-2" />
-                  <p className="text-white">
+                  <p className="text-gray-500">
                     {formatTime(appointment.startTime)} -{" "}
                     {formatTime(appointment.endTime)}
                   </p>
@@ -441,25 +441,42 @@ export function AppointmentCard({
             )}
 
             {/* Doctor Notes (Doctor can view/edit, Patient can only view) */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <h4 className="text-sm font-medium text-muted-foreground">
-                  Doctor Notes
-                </h4>
-                {userRole === "DOCTOR" &&
-                  action !== "notes" &&
-                  appointment.status !== "CANCELLED" && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setAction("notes")}
-                      className="h-7 text-teal-400 hover:text-teal-300 hover:bg-teal-900/20"
-                    >
-                      <Edit className="h-3.5 w-3.5 mr-1" />
-                      {appointment.notes ? "Edit" : "Add"}
-                    </Button>
-                  )}
-              </div>
+            {/* Doctor Notes (Doctor can view/edit, Patient can only view) */}
+<div className="space-y-2">
+  <div className="flex items-center justify-between">
+    <h4 className="text-sm font-medium text-muted-foreground">
+      Doctor Notes
+    </h4>
+    <div className="flex items-center gap-2">
+      {userRole === "DOCTOR" &&
+        action !== "notes" &&
+        appointment.status !== "CANCELLED" && (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setAction("notes")}
+            className="h-7 text-teal-400 hover:text-teal-300 hover:bg-teal-900/20"
+          >
+            <Edit className="h-3.5 w-3.5 mr-1" />
+            {appointment.notes ? "Edit" : "Add"}
+          </Button>
+        )}
+
+      {/* ✅ E-Prescription Button (navigates to HTML page) */}
+      {userRole === "DOCTOR" && appointment.status !== "CANCELLED" && (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => window.location.href = "/appointments/e-prescription.html"}
+          className="h-7 text-blue-400 hover:text-blue-300 hover:bg-blue-900/20"
+        >
+          💊 E-Prescription
+        </Button>
+      )}
+    </div>
+  </div>
+
+
 
               {userRole === "DOCTOR" && action === "notes" ? (
                 <div className="space-y-3">

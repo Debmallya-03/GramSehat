@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Prescription System</title>
+    <style>
+        :root {
+            --primary: #2c7fb8;
+            --secondary: #7fcdbb;
+            --accent: #edf8b1;
+            --light: #f7f7f7;
+            --dark: #253237;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f4f8;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #236fa0;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #6bc0a8;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .medication-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: flex-end;
+        }
+        
+        .medication-name {
+            flex: 2;
+        }
+        
+        .medication-dosage, .medication-frequency, .medication-duration {
+            flex: 1;
+        }
+        
+        .remove-medication {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .add-medication {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        
+        .prescription-preview {
+            background-color: #f9f9f9;
+            border: 1px dashed #ccc;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .prescription-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+        }
+        
+        .prescription-body {
+            margin-bottom: 20px;
+        }
+        
+        .prescription-medications {
+            margin: 20px 0;
+        }
+        
+        .medication-item {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dotted #ddd;
+        }
+        
+        .prescription-footer {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .doctor-signature {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+            width: 200px;
+        }
+        
+        .error {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .print-only {
+            display: none;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .prescription-preview, .prescription-preview * {
+                visibility: visible;
+            }
+            .prescription-preview {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none;
+                box-shadow: none;
+            }
+            .no-print {
+                display: none;
+            }
+            .print-only {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .medication-row {
+                flex-direction: column;
+            }
+            
+            .prescription-footer {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-prescription"></i>
+                <h1>E-Prescription System</h1>
+            </div>
+        </header>
+        
+        <div class="card">
+            <form id="prescription-form">
+                <div class="form-section">
+                    <h2 class="section-title">Patient Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patient-name" class="required">Patient Name</label>
+                            <input type="text" id="patient-name" required>
+                            <div class="error" id="patient-name-error">Please enter patient name</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-dob" class="required">Date of Birth</label>
+                            <input type="date" id="patient-dob" required>
+                            <div class="error" id="patient-dob-error">Please enter date of birth</div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patient-gender" class="required">Gender</label>
+                            <select id="patient-gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="error" id="patient-gender-error">Please select gender</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-phone">Phone Number</label>
+                            <input type="tel" id="patient-phone">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patient-address">Address</label>
+                            <textarea id="patient-address"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2 class="section-title">Medication Details</h2>
+                    <div id="medications-container">
+                        <div class="medication-row">
+                            <div class="form-group medication-name">
+                                <label class="required">Medication Name</label>
+                                <input type="text" class="med-name" required>
+                                <div class="error med-name-error">Please enter medication name</div>
+                            </div>
+                            <div class="form-group medication-dosage">
+                                <label class="required">Dosage</label>
+                                <input type="text" class="med-dosage" placeholder="e.g., 500mg" required>
+                                <div class="error med-dosage-error">Please enter dosage</div>
+                            </div>
+                            <div class="form-group medication-frequency">
+                                <label class="required">Frequency</label>
+                                <input type="text" class="med-frequency" placeholder="e.g., Once daily" required>
+                                <div class="error med-frequency-error">Please enter frequency</div>
+                            </div>
+                            <div class="form-group medication-duration">
+                                <label class="required">Duration</label>
+                                <input type="text" class="med-duration" placeholder="e.g., 7 days" required>
+                                <div class="error med-duration-error">Please enter duration</div>
+                            </div>
+                            <button type="button" class="remove-medication" style="display: none;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-medication" id="add-medication">
+                        <i class="fas fa-plus"></i> Add Medication
+                    </button>
+                </div>
+                
+                <div class="form-section">
+                    <h2 class="section-title">Additional Instructions</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="instructions">Instructions</label>
+                            <textarea id="instructions" placeholder="Any additional instructions for the patient..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2 class="section-title">Prescribing Physician</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="doctor-name" class="required">Doctor's Name</label>
+                            <input type="text" id="doctor-name" required>
+                            <div class="error" id="doctor-name-error">Please enter doctor's name</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-license" class="required">Medical License No.</label>
+                            <input type="text" id="doctor-license" required>
+                            <div class="error" id="doctor-license-error">Please enter license number</div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clinic-name">Clinic/Hospital Name</label>
+                            <input type="text" id="clinic-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="prescription-date" class="required">Prescription Date</label>
+                            <input type="date" id="prescription-date" required>
+                            <div class="error" id="prescription-date-error">Please enter prescription date</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions no-print">
+                    <button type="button" class="btn btn-danger" id="reset-form">Reset Form</button>
+                    <button type="button" class="btn btn-secondary" id="preview-prescription">Preview Prescription</button>
+                    <button type="submit" class="btn btn-primary" id="generate-prescription">Generate Prescription</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="card prescription-preview" id="prescription-preview">
+            <div class="prescription-header">
+                <h2>MEDICAL PRESCRIPTION</h2>
+                <p id="preview-clinic-name">HealthPlus Medical Center</p>
+                <p>123 Medical Drive, Healthcare City</p>
+                <p>Phone: (123) 456-7890</p>
+            </div>
+            
+            <div class="prescription-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <strong>Patient Name:</strong> <span id="preview-patient-name"></span>
+                    </div>
+                    <div class="form-group">
+                        <strong>Date of Birth:</strong> <span id="preview-patient-dob"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <strong>Gender:</strong> <span id="preview-patient-gender"></span>
+                    </div>
+                    <div class="form-group">
+                        <strong>Date:</strong> <span id="preview-prescription-date"></span>
+                    </div>
+                </div>
+                
+                <div class="prescription-medications">
+                    <h3>Medications:</h3>
+                    <div id="preview-medications"></div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <strong>Additional Instructions:</strong>
+                        <p id="preview-instructions">None</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="prescription-footer">
+                <div>
+                    <p><strong>Prescribing Physician:</strong> <span id="preview-doctor-name"></span></p>
+                    <p><strong>Medical License No.:</strong> <span id="preview-doctor-license"></span></p>
+                </div>
+                <div class="doctor-signature">
+                    <p>Signature</p>
+                    <p class="print-only">(Electronic Signature)</p>
+                </div>
+            </div>
+            
+            <div class="actions no-print">
+                <button type="button" class="btn btn-secondary" id="edit-prescription">Edit Prescription</button>
+                <button type="button" class="btn btn-primary" id="print-prescription">
+                    <i class="fas fa-print"></i> Print Prescription
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date as default prescription date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('prescription-date').value = today;
+            
+            // Add medication row
+            document.getElementById('add-medication').addEventListener('click', function() {
+                const medicationsContainer = document.getElementById('medications-container');
+                const medicationRow = document.createElement('div');
+                medicationRow.className = 'medication-row';
+                medicationRow.innerHTML = `
+                    <div class="form-group medication-name">
+                        <label class="required">Medication Name</label>
+                        <input type="text" class="med-name" required>
+                        <div class="error med-name-error">Please enter medication name</div>
+                    </div>
+                    <div class="form-group medication-dosage">
+                        <label class="required">Dosage</label>
+                        <input type="text" class="med-dosage" placeholder="e.g., 500mg" required>
+                        <div class="error med-dosage-error">Please enter dosage</div>
+                    </div>
+                    <div class="form-group medication-frequency">
+                        <label class="required">Frequency</label>
+                        <input type="text" class="med-frequency" placeholder="e.g., Once daily" required>
+                        <div class="error med-frequency-error">Please enter frequency</div>
+                    </div>
+                    <div class="form-group medication-duration">
+                        <label class="required">Duration</label>
+                        <input type="text" class="med-duration" placeholder="e.g., 7 days" required>
+                        <div class="error med-duration-error">Please enter duration</div>
+                    </div>
+                    <button type="button" class="remove-medication">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                medicationsContainer.appendChild(medicationRow);
+                
+                // Add event listener to the new remove button
+                medicationRow.querySelector('.remove-medication').addEventListener('click', function() {
+                    medicationsContainer.removeChild(medicationRow);
+                });
+            });
+            
+            // Remove medication row (for initial row)
+            document.querySelectorAll('.remove-medication').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (document.querySelectorAll('.medication-row').length > 1) {
+                        this.closest('.medication-row').remove();
+                    }
+                });
+            });
+            
+            // Reset form
+            document.getElementById('reset-form').addEventListener('click', function() {
+                if (confirm('Are you sure you want to reset the form? All data will be lost.')) {
+                    document.getElementById('prescription-form').reset();
+                    // Reset to single medication row
+                    const medicationsContainer = document.getElementById('medications-container');
+                    while (medicationsContainer.children.length > 1) {
+                        medicationsContainer.removeChild(medicationsContainer.lastChild);
+                    }
+                    // Hide all errors
+                    document.querySelectorAll('.error').forEach(error => {
+                        error.style.display = 'none';
+                    });
+                }
+            });
+            
+            // Preview prescription
+            document.getElementById('preview-prescription').addEventListener('click', function() {
+                if (validateForm()) {
+                    updatePreview();
+                    document.getElementById('prescription-preview').style.display = 'block';
+                    // Scroll to preview
+                    document.getElementById('prescription-preview').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            // Generate prescription (submit form)
+            document.getElementById('generate-prescription').addEventListener('click', function(e) {
+                e.preventDefault();
+                if (validateForm()) {
+                    updatePreview();
+                    document.getElementById('prescription-preview').style.display = 'block';
+                    // Scroll to preview
+                    document.getElementById('prescription-preview').scrollIntoView({ behavior: 'smooth' });
+                    alert('Prescription generated successfully!');
+                }
+            });
+            
+            // Edit prescription
+            document.getElementById('edit-prescription').addEventListener('click', function() {
+                document.getElementById('prescription-preview').style.display = 'none';
+                // Scroll to form
+                document.getElementById('prescription-form').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Print prescription
+            document.getElementById('print-prescription').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Form validation function
+            function validateForm() {
+                let isValid = true;
+                
+                // Patient information validation
+                const patientName = document.getElementById('patient-name');
+                const patientDob = document.getElementById('patient-dob');
+                const patientGender = document.getElementById('patient-gender');
+                const doctorName = document.getElementById('doctor-name');
+                const doctorLicense = document.getElementById('doctor-license');
+                const prescriptionDate = document.getElementById('prescription-date');
+                
+                // Reset errors
+                document.querySelectorAll('.error').forEach(error => {
+                    error.style.display = 'none';
+                });
+                
+                // Validate required fields
+                if (!patientName.value.trim()) {
+                    document.getElementById('patient-name-error').style.display = 'block';
+                    isValid = false;
+                }
+                
+                if (!patientDob.value) {
+                    document.getElementById('patient-dob-error').style.display = 'block';
+                    isValid = false;
+                }
+                
+                if (!patientGender.value) {
+                    document.getElementById('patient-gender-error').style.display = 'block';
+                    isValid = false;
+                }
+                
+                if (!doctorName.value.trim()) {
+                    document.getElementById('doctor-name-error').style.display = 'block';
+                    isValid = false;
+                }
+                
+                if (!doctorLicense.value.trim()) {
+                    document.getElementById('doctor-license-error').style.display = 'block';
+                    isValid = false;
+                }
+                
+                if (!prescriptionDate.value) {
+                    document.getElementById('prescription-date-error').style.display = 'block';
+                    isValid = false;
+                }
+                
+                // Validate medications
+                const medicationRows = document.querySelectorAll('.medication-row');
+                medicationRows.forEach((row, index) => {
+                    const medName = row.querySelector('.med-name');
+                    const medDosage = row.querySelector('.med-dosage');
+                    const medFrequency = row.querySelector('.med-frequency');
+                    const medDuration = row.querySelector('.med-duration');
+                    
+                    if (!medName.value.trim()) {
+                        row.querySelector('.med-name-error').style.display = 'block';
+                        isValid = false;
+                    }
+                    
+                    if (!medDosage.value.trim()) {
+                        row.querySelector('.med-dosage-error').style.display = 'block';
+                        isValid = false;
+                    }
+                    
+                    if (!medFrequency.value.trim()) {
+                        row.querySelector('.med-frequency-error').style.display = 'block';
+                        isValid = false;
+                    }
+                    
+                    if (!medDuration.value.trim()) {
+                        row.querySelector('.med-duration-error').style.display = 'block';
+                        isValid = false;
+                    }
+                });
+                
+                return isValid;
+            }
+            
+            // Update preview function
+            function updatePreview() {
+                // Patient information
+                document.getElementById('preview-patient-name').textContent = document.getElementById('patient-name').value;
+                document.getElementById('preview-patient-dob').textContent = formatDate(document.getElementById('patient-dob').value);
+                document.getElementById('preview-patient-gender').textContent = document.getElementById('patient-gender').value;
+                document.getElementById('preview-prescription-date').textContent = formatDate(document.getElementById('prescription-date').value);
+                
+                // Clinic name
+                const clinicName = document.getElementById('clinic-name').value;
+                document.getElementById('preview-clinic-name').textContent = clinicName || 'HealthPlus Medical Center';
+                
+                // Doctor information
+                document.getElementById('preview-doctor-name').textContent = document.getElementById('doctor-name').value;
+                document.getElementById('preview-doctor-license').textContent = document.getElementById('doctor-license').value;
+                
+                // Instructions
+                const instructions = document.getElementById('instructions').value;
+                document.getElementById('preview-instructions').textContent = instructions || 'None';
+                
+                // Medications
+                const previewMedications = document.getElementById('preview-medications');
+                previewMedications.innerHTML = '';
+                
+                document.querySelectorAll('.medication-row').forEach(row => {
+                    const medName = row.querySelector('.med-name').value;
+                    const medDosage = row.querySelector('.med-dosage').value;
+                    const medFrequency = row.querySelector('.med-frequency').value;
+                    const medDuration = row.querySelector('.med-duration').value;
+                    
+                    if (medName) {
+                        const medicationItem = document.createElement('div');
+                        medicationItem.className = 'medication-item';
+                        medicationItem.innerHTML = `
+                            <p><strong>${medName}</strong> - ${medDosage}</p>
+                            <p>Take ${medFrequency} for ${medDuration}</p>
+                        `;
+                        previewMedications.appendChild(medicationItem);
+                    }
+                });
+            }
+            
+            // Format date for display
+            function formatDate(dateString) {
+                if (!dateString) return '';
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return new Date(dateString).toLocaleDateString('en-US', options);
+            }
+        });
+    </script>
+</body>
+</html>
