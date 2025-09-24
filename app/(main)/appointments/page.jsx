@@ -30,6 +30,19 @@ export default async function PatientAppointmentsPage() {
       backLabel="Find Doctors"
     />
 
+    <Link href="https://eraktkosh.com/blood-bank/">
+      <Button
+        variant="outline"
+        className="hidden md:inline-flex items-center gap-2"
+      >
+        <Star className="h-4 w-4" />
+        Blood Bank
+      </Button>
+      <Button variant="ghost" className="md:hidden w-10 h-10 p-0">
+        <Calendar className="h-4 w-4" />
+      </Button>
+    </Link>
+
     {/* Right side: AI Symptoms Checker */}
     <Link href="/symptom-checker">
       <Button
