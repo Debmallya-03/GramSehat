@@ -354,7 +354,7 @@ Important guidelines:
                 New Analysis
               </Button>
               <Button variant="default" className="flex-1 bg-blue-600 hover:bg-blue-700">
-                Find Healthcare Provider
+                <Link href="/doctors">Find Healthcare Provider</Link>
               </Button>
             </div>
           </CardContent>
