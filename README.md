@@ -1,6 +1,6 @@
 # GramSehat - A Secure Doctors Appointment Platform
 
-MediZen is a **secure doctor appointment platform** built to streamline the healthcare journey. It allows users to book appointments, consult with doctors via video calls, and manage their health records — all in one place.
+GramSehat is a **secure doctor appointment platform** built to streamline the healthcare journey. It allows users to book appointments, consult with doctors via video calls, and manage their health records — all in one place.
 
 ---
 
