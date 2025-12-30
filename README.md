@@ -32,8 +32,8 @@ GramSehat is a **secure doctor appointment platform** built to streamline the he
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/medizen.git
-cd medizen
+git clone https://github.com/your-username/gramsehat.git
+cd gramsehat
 
 # Install dependencies
 npm install
